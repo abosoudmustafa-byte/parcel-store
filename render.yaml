@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: parcel-store
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DEMO_MODE
+        value: "1"
+      - key: PORT
+        value: "8080"

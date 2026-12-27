@@ -1,0 +1,9 @@
+*
+!src/
+!src/**
+!include/
+!include/**
+!tests/
+!tests/store_test.cpp
+!web/
+!web/index.html

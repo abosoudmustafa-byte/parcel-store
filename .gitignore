@@ -1,0 +1,14 @@
+data/
+build/
+*.exe
+*.obj
+*.o
+*.log
+.env
+.env.*
+!.env.example
+.qtcreator/
+.vscode/
+.DS_Store
+Thumbs.db
+__pycache__/

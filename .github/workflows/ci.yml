@@ -1,0 +1,23 @@
+name: Build and smoke test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build container
+        run: docker build -t parcel-store .
+      - name: Start demo
+        run: docker run -d --name parcel-demo -p 127.0.0.1:8080:8080 -e DEMO_MODE=1 parcel-store
+      - name: Run smoke tests
+        run: python3 tests/smoke.py
+      - name: Print server logs
+        if: always()
+        run: docker logs parcel-demo
+      - name: Cleanup
+        if: always()
+        run: docker rm -f parcel-demo
