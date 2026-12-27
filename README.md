@@ -2,6 +2,8 @@
 
 Parcel is a full-stack educational e-commerce and order-management project. It demonstrates how classic data structures and algorithms can power a real web application, with a C++ backend and a responsive browser dashboard.
 
+**[Try the interactive browser demo](https://abosoudmustafa-byte.github.io/parcel-store/)** — GitHub Pages hosts the original interface with a JavaScript simulation of the C++ API. Catalog, cart, undo, checkout, order processing and analytics run in your browser. Demo data is temporary and resets on refresh; no real purchases or personal information are needed. Run the Docker version below to experience the original C++ backend.
+
 ## Features
 
 - Product catalog, inventory tracking, search and sorting
@@ -60,6 +62,12 @@ docker compose stop
 The local server is bound to localhost. The named Docker volume preserves catalog and order data between restarts; avoid deleting the volume if you want to keep that data.
 
 ## Deploy a live demo
+
+### Free browser demo (no server)
+
+GitHub Pages can serve the `docs/` folder from the `main` branch. This demo uses a client-side API simulator in `web/browser-demo.js` and the same dashboard. It does not run the native C++ backend on the hosting server.
+
+### Full-stack Docker demo
 
 Render supports Docker repositories. Connect this GitHub repository to a Render Web Service (or use the included Blueprint, `render.yaml`). Choose the free plan, Docker runtime, and set `DEMO_MODE=1`, `PORT=8080`, and health check path `/health`. Render supplies a public HTTPS URL after a successful deployment.
 
